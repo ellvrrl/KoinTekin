@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KoinTekin V3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>KoinTekin V3</h1>
+    <p>Kotretan Integral dan Teknik Integrasi</p>
+  </header>
+
+  <!-- CARD 1: INPUT TEMPLAT RUMUS -->
+  <div class="card">
+    <h2>1. Pilih Jenis Integral dan Isi Batas / Koefisien</h2>
+
+    <label class="section-label">Uji Cepat (Contoh Soal):</label>
+    <div class="preset-bar">
+      <button type="button" class="btn-preset" onclick="isiContoh('dasar1')">Contoh 1: &int;₀&sup2; (3x&sup2; - 2x + 0) dx</button>
+      <button type="button" class="btn-preset" onclick="isiContoh('sub2')">Contoh 2: &int;₀&sup1; x(x&sup2; + 1)&sup3; dx</button>
+      <button type="button" class="btn-preset" onclick="isiContoh('parsial1')">Contoh 3: &int; x(x + 1)&sup1; dx</button>
+      <button type="button" class="btn-preset" onclick="isiContoh('terbalik')">Contoh 4: &int;₂⁰ x dx (Batas Terbalik)</button>
+      <button type="button" class="btn-preset" onclick="isiContoh('tolak')">Uji Tolak: Substitusi n = -1</button>
+    </div>
+
+    <label class="section-label" for="jenisIntegral">Pilih Template:</label>
+    <select id="jenisIntegral" onchange="ubahTemplate(tipe)">
+      <option value="dasar">Integral Dasar Polinomial (Tak tentu): &int; (px&sup2; + qx + r) dx</option>
+      <option value="sub1">Teknik Substitusi 1: &int; (ax + b)ⁿ dx</option>
+      <option value="sub2">Teknik Substitusi 2: &int; x(ax&sup2; + b)ⁿ dx</option>
+      <option value="parsial">Teknik Integral Parsial: &int; x(ax + b)ⁿ dx</option>
+    </select>
+
+    <!-- Panggung Templat Rumus -->
+    <div class="formula-stage">
+      <!-- Simbol Integral dengan Batas Atas (b) dan Batas Bawah (a) -->
+      <div class="integral-wrapper">
+        <input type="number" id="batasB" class="bound-input" value="2" step="any" placeholder="b" title="Batas Atas (b)" />
+        <span class="integral-sign">&int;</span>
+        <input type="number" id="batasA" class="bound-input" value="0" step="any" placeholder="a" title="Batas Bawah (a)" />
+      </div>
+
+      <!-- Templat 1: Integral Dasar -->
+      <div id="templatDasar" class="math-expr">
+        <span>(</span>
+        <input type="number" id="coefP" class="coef-input" value="3" step="any" />
+        <span>x<sup>2</sup> +</span>
+        <input type="number" id="coefQ" class="coef-input" value="-2" step="any" />
+        <span>x +</span>
+        <input type="number" id="coefR" class="coef-input" value="0" step="any" />
+        <span>) dx</span>
+      </div>
+
+      <!-- Templat 2: Substitusi 1 -> ∫ (ax + b)^n dx -->
+      <div id="templatSub1" class="math-expr" style="display: none;">
+        <span>(</span>
+        <input type="number" id="sub1A" class="coef-input" value="2" step="any" />
+        <span>x +</span>
+        <input type="number" id="sub1B" class="coef-input" value="3" step="any" />
+        <span>)</span>
+        <input type="number" id="sub1N" class="exp-input" value="4" step="any" title="Pangkat n" />
+        <span>dx</span>
+      </div>
+
+      <!-- Templat 3: Substitusi 2 -> ∫ x(ax^2 + b)^n dx -->
+      <div id="templatSub2" class="math-expr" style="display: none;">
+        <span>x (</span>
+        <input type="number" id="sub2A" class="coef-input" value="1" step="any" />
+        <span>x<sup>2</sup> +</span>
+        <input type="number" id="sub2B" class="coef-input" value="1" step="any" />
+        <span>)</span>
+        <input type="number" id="sub2N" class="exp-input" value="3" step="any" title="Pangkat n" />
+        <span>dx</span>
+      </div>
+
+      <!-- Templat 4: Parsial -> ∫ x(ax + b)^n dx -->
+      <div id="templatParsial" class="math-expr" style="display: none;">
+        <span>x (</span>
+        <input type="number" id="parA" class="coef-input" value="1" step="any" />
+        <span>x +</span>
+        <input type="number" id="parB" class="coef-input" value="1" step="any" />
+        <span>)</span>
+        <input type="number" id="parN" class="exp-input" value="1" step="any" title="Pangkat n" />
+        <span>dx</span>
+      </div>
+    </div>
+
+    <p class="hint">
+      &bull; Kosongkan kotak kecil <strong>a</strong> dan <strong>b</strong> di simbol &int; untuk <strong>Integral Tak Tentu (+ C)</strong>, atau isi keduanya untuk <strong>Integral Tentu</strong>.
+    </p>
+
+    <button type="button" class="btn-submit" onclick="hitungIntegral()">Hitung &amp; Tampilkan Kotretan Lengkap</button>
+  </div>
+
+  <!-- KOTAK PENOLAKAN / ERROR -->
+  <div id="errorBox" class="alert-error"></div>
+
+  <!-- HASIL & KOTRETAN LANGKAH DEMI LANGKAH -->
+  <div id="resultSection" class="result-section">
+    <div class="card">
+      <h2>2. Kotretan Langkah demi Langkah</h2>
+
+      <label class="section-label">Bentuk Integral yang Diuji:</label>
+      <div id="soalDisplay" class="math-box"></div>
+
+      <label class="section-label">Uraian Langkah Penyelesaian Per Step:</label>
+      <div id="langkahContainer"></div>
+
+      <label class="section-label">Hasil Integral Tak Tentu F(x) + C:</label>
+      <div id="hasilTakTentu" class="math-box"></div>
+
+      <div id="blokTentu" style="display: none;">
+        <label class="section-label">Evaluasi Integral Tentu [F(b) - F(a)]:</label>
+        <div id="hasilTentu" class="math-box"></div>
+      </div>
+    </div>
+
+    <!-- VERIFIKASI TURUNAN -->
+    <div class="card">
+      <h2>3. Verifikasi Hasil dengan Turunan Numerik</h2>
+      <p class="hint">
+        Memeriksa kebenaran antiturunan dengan membandingkan nilai integran awal <strong>f(x)</strong> dan turunan numerik <strong>F'(x)</strong> pada <strong>x = 0, 1, dan 2</strong>.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Titik Uji (x)</th>
+            <th>Nilai Integran f(x)</th>
+            <th>Turunan F'(x)</th>
+            <th>Selisih |f(x) - F'(x)|</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tabelVerifikasi"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Pemuatan File JS Per Function (Urutan dependensi dijaga) -->
+<script src="js/fmt.js"></script>
+<script src="js/buatLangkah.js"></script>
+<script src="js/tampilkanError.js"></script>
+<script src="js/ubahTemplate.js"></script>
+<script src="js/jalankanVerifikasi.js"></script>
+<script src="js/hitungIntegral.js"></script>
+<script src="js/isiContoh.js"></script>
+
+</body>
+</html>
