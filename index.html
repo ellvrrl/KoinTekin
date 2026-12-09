@@ -28,7 +28,7 @@
     </div>
 
     <label class="section-label" for="jenisIntegral">Pilih Template:</label>
-    <select id="jenisIntegral" onchange="ubahTemplate(tipe)">
+    <select id="jenisIntegral" onchange="ubahTemplate()">
       <option value="dasar">Integral Dasar Polinomial (Tak tentu): &int; (px&sup2; + qx + r) dx</option>
       <option value="sub1">Teknik Substitusi 1: &int; (ax + b)ⁿ dx</option>
       <option value="sub2">Teknik Substitusi 2: &int; x(ax&sup2; + b)ⁿ dx</option>
@@ -45,7 +45,7 @@
       </div>
 
       <!-- Templat 1: Integral Dasar -->
-      <div id="templatDasar" class="math-expr">
+      <div id="templateDasar" class="math-expr">
         <span>(</span>
         <input type="number" id="coefP" class="coef-input" value="3" step="any" />
         <span>x<sup>2</sup> +</span>
@@ -56,7 +56,7 @@
       </div>
 
       <!-- Templat 2: Substitusi 1 -> ∫ (ax + b)^n dx -->
-      <div id="templatSub1" class="math-expr" style="display: none;">
+      <div id="templateSub1" class="math-expr" style="display: none;">
         <span>(</span>
         <input type="number" id="sub1A" class="coef-input" value="2" step="any" />
         <span>x +</span>
@@ -67,7 +67,7 @@
       </div>
 
       <!-- Templat 3: Substitusi 2 -> ∫ x(ax^2 + b)^n dx -->
-      <div id="templatSub2" class="math-expr" style="display: none;">
+      <div id="templateSub2" class="math-expr" style="display: none;">
         <span>x (</span>
         <input type="number" id="sub2A" class="coef-input" value="1" step="any" />
         <span>x<sup>2</sup> +</span>
@@ -78,7 +78,7 @@
       </div>
 
       <!-- Templat 4: Parsial -> ∫ x(ax + b)^n dx -->
-      <div id="templatParsial" class="math-expr" style="display: none;">
+      <div id="templateParsial" class="math-expr" style="display: none;">
         <span>x (</span>
         <input type="number" id="parA" class="coef-input" value="1" step="any" />
         <span>x +</span>
