@@ -11,7 +11,7 @@
 <div class="container">
   <header>
     <h1>KoinTekin V3</h1>
-    <p>Kotretan Integral dan Teknik Integrasi</p>
+    <p style="display: flex; justify-content: space-between; align-items: center;"><span>Kotretan Integral dan Teknik Integrasi</span> <a href="BukuManual.pdf" target="_blank" class="btn-preset" style="text-decoration: none;">Download Buku Panduan</a></p>
   </header>
 
   <!-- CARD 1: INPUT TEMPLAT RUMUS -->
@@ -29,7 +29,7 @@
 
     <label class="section-label" for="jenisIntegral">Pilih Template:</label>
     <select id="jenisIntegral" onchange="ubahTemplate()">
-      <option value="dasar">Integral Dasar Polinomial (Tak tentu): &int; (px&sup2; + qx + r) dx</option>
+      <option value="dasar">Integral Dasar: &int; (px&sup2; + qx + r) dx</option>
       <option value="sub1">Teknik Substitusi 1: &int; (ax + b)ⁿ dx</option>
       <option value="sub2">Teknik Substitusi 2: &int; x(ax&sup2; + b)ⁿ dx</option>
       <option value="parsial">Teknik Integral Parsial: &int; x(ax + b)ⁿ dx</option>
