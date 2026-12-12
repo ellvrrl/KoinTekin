@@ -54,7 +54,7 @@ header p {
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-left: 4px solid #f87171;
+  border-left: 4px solid #2150BE;
   border-radius: 10px;
   padding: 22px 26px;
   margin-bottom: 20px;

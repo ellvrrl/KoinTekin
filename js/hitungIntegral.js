@@ -23,9 +23,9 @@ function hitungIntegral() {
   let f;
   let F;
 
-  // =====================================================
-  // 1. INTEGRAL DASAR POLINOMIAL: ∫ (px^2 + qx + r) dx
-  // =====================================================
+ 
+  // 1. Integral dasarr: ∫ (px^2 + qx + r) dx
+
   if (jenis === "dasar") {
     const p = parseFloat(document.getElementById("coefP").value) || 0;
     const q = parseFloat(document.getElementById("coefQ").value) || 0;
@@ -68,9 +68,9 @@ function hitungIntegral() {
     F = (x) => (p / 3) * Math.pow(x, 3) + (q / 2) * Math.pow(x, 2) + r * x;
   }
 
-  // =====================================================
+  
   // 2. SUBSTITUSI 1: ∫ (ax + b)^n dx
-  // =====================================================
+ 
   else if (jenis === "sub1") {
     const a = parseFloat(document.getElementById("sub1A").value);
     const b = parseFloat(document.getElementById("sub1B").value) || 0;
@@ -135,9 +135,9 @@ function hitungIntegral() {
     F = (x) => Math.pow(a * x + b, pangkatBaru) / penyebut;
   }
 
-  // =====================================================
+
   // 3. SUBSTITUSI 2: ∫ x(ax^2 + b)^n dx
-  // =====================================================
+
   else if (jenis === "sub2") {
     const a = parseFloat(document.getElementById("sub2A").value);
     const b = parseFloat(document.getElementById("sub2B").value) || 0;
@@ -202,9 +202,9 @@ function hitungIntegral() {
     F = (x) => Math.pow(a * x * x + b, pangkatBaru) / penyebut;
   }
 
-  // =====================================================
+
   // 4. INTEGRAL PARSIAL: ∫ x(ax + b)^n dx
-  // =====================================================
+
   else if (jenis === "parsial") {
     const a = parseFloat(document.getElementById("parA").value);
     const b = parseFloat(document.getElementById("parB").value) || 0;
